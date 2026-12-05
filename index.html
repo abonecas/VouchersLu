@@ -570,7 +570,7 @@
     .detail-description {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       line-height: 1.7;
     }
 
@@ -1004,14 +1004,15 @@
           title: "Escapadinha no Suntago",
           imageUrl: "spa1.webp",
           imageAlt: "Piscinas e zona de SPA no Suntago",
-          description: "Uma tarde de piscina e SPA no Suntago — um dos maiores parques aquáticos da Europa, perfeita para relaxarmos juntos, deixarmos o frio para trás."
+          description: "Uma tarde de piscina e SPA no Suntago — um dos maiores parques aquáticos da Europa, perfeita para relaxarmos juntos, deixarmos o stress para trás e aproveitarmos cada momento a dois."
         },
         shortDescription: "Uma nova cidade, novas rotinas e muitas experiências por descobrir. Está na altura de reservarmos um dia só para nós e deixarmos o resto em suspenso!",
-        detail: "A nossa aventura na Polónia está apenas a começar e ainda temos muito para descobrir! Entre novas rotinas, passeios e dias preenchidos, também merecemos parar um bocadinho, desligar do mundo e dedicar algum tempo a nós. Este vale esconde uma experiência especial, preparada para desfrutarmos juntos. O destino? Por enquanto, fica em segredo!",
+        lockedTeaser: "A nossa aventura na Polónia está apenas a começar e ainda temos muito para descobrir! Entre novas rotinas, passeios e dias preenchidos, também merecemos parar um bocadinho, desligar do mundo e dedicar algum tempo a nós. Este vale esconde uma experiência especial, preparada para desfrutarmos a dois. O destino? Por enquanto, fica em segredo!",
+        detail: "",
         perks: [
-          "Uma experiência surpresa preparada especialmente para nós",
+          "Uma tarde passada no Suntago — um dos maiores parques aquáticos da Europa",
           "Uma tarde para desligar da rotina e recarregar energias",
-          "Tempo de qualidade, sem preocupações nem horários",
+          "Acesso a todas as piscinas, escorregas, SPAs e instalações do estabelecimento",
           "Uma nova memória para acrescentar à nossa aventura na Polónia"
         ],
         validity: "Quando precisarmos de uma pausa na rotina",
@@ -1142,7 +1143,7 @@
       const secretDetailsHtml = `
         <div class="${justUnlocked ? "revealed-section" : ""}">
           ${suntagoHighlightHtml}
-          <p class="detail-description">${v.detail}</p>
+          ${v.detail ? `<p class="detail-description">${v.detail}</p>` : ""}
           <div class="includes">
             <h2>Um pouco mais sobre o vale</h2>
             <ul>${perksHtml}</ul>
@@ -1155,6 +1156,7 @@
       `;
 
       const lockedMysteryHtml = `
+        ${v.lockedTeaser ? `<p class="detail-description">${v.lockedTeaser}</p>` : ""}
         <div class="mystery-locked-card">
           <span class="mystery-icon" aria-hidden="true">✦</span>
           <strong>Os detalhes deste plano estão escondidos</strong>
@@ -1258,4 +1260,3 @@
   </script>
 </body>
 </html>
-```[cite: 11]
