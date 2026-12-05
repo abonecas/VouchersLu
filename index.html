@@ -990,7 +990,7 @@
       },
       {
         id: "9",
-        password: "misterio",
+        password: "spa",
         title: "Plano Mistério",
         category: "Experiências a Dois",
         neighborhood: "Relaxamento",
@@ -1178,7 +1178,7 @@
                 ${v.neighborhood ? `<span class="meta-dot" aria-hidden="true"></span>${v.neighborhood}` : ""}
               </p>
               <h1>${v.title}</h1>
-              <p class="detail-description">${v.shortDescription}</p>
+              ${!isMystery && v.shortDescription ? `<p class="detail-description">${v.shortDescription}</p>` : ""}
 
               ${hideSecretContent ? lockedMysteryHtml : secretDetailsHtml}
 
