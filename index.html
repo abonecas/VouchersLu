@@ -268,7 +268,14 @@
       height: 100%;
       object-fit: contain;
       padding: 12px;
-      transition: filter 0.3s ease, opacity 0.3s ease;
+      transition: filter 0.3s ease, opacity 0.3s ease, transform 0.4s ease;
+    }
+
+    /* Mystery Voucher Locked State on Home */
+    .voucher-card.is-mystery-locked .offer-tag {
+      background: #fdf4f6;
+      border-color: #e8c7d0;
+      color: var(--accent-dark);
     }
 
     /* Redeemed Card State */
@@ -403,17 +410,153 @@
       align-items: center;
       justify-content: center;
       min-height: 440px;
+      overflow: hidden;
     }
 
     .detail-artwork img {
       max-width: 100%;
       max-height: 380px;
       object-fit: contain;
-      transition: filter 0.3s ease, opacity 0.3s ease;
+      transition: filter 0.35s ease, opacity 0.35s ease, transform 0.5s ease;
     }
 
     .detail-artwork.is-redeemed img {
       filter: grayscale(85%) opacity(0.7);
+    }
+
+    /* Special Unlock Effect for Mystery Voucher */
+    .detail-artwork.just-revealed {
+      border-color: var(--accent);
+      animation: revealGlow 1.5s ease;
+    }
+
+    .detail-artwork.just-revealed img {
+      filter: none !important;
+      opacity: 1 !important;
+      animation: revealPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .detail-artwork.just-revealed::after {
+      content: "✦ SURPRESA REVELADA ✦";
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(197, 118, 139, 0.35);
+      animation: badgeFade 2.8s ease forwards;
+    }
+
+    .mystery-locked-card {
+      background: var(--bg-tint);
+      border: 1px dashed #dfb8c3;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .mystery-locked-card .mystery-icon {
+      font-size: 1.5rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .mystery-locked-card strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .mystery-locked-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Suntago Reveal Box */
+    .suntago-reveal-card {
+      background: linear-gradient(135deg, #fdf6f8 0%, #f7e8ec 100%);
+      border: 1px solid #e6c6cf;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 10px 24px rgba(197, 118, 139, 0.12);
+      animation: revealPop 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .suntago-reveal-thumb {
+      flex: 0 0 104px;
+      height: 104px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid #fff;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(35, 31, 32, 0.08);
+    }
+
+    .suntago-reveal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .suntago-reveal-copy .suntago-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .suntago-reveal-copy h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .suntago-reveal-copy p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .revealed-section {
+      animation: fadeIn 0.55s ease;
+    }
+
+    @keyframes revealGlow {
+      0% { box-shadow: 0 0 0 0 rgba(197, 118, 139, 0.6); }
+      60% { box-shadow: 0 0 0 20px rgba(197, 118, 139, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(197, 118, 139, 0); }
+    }
+
+    @keyframes revealPop {
+      0% { transform: scale(0.88) rotate(-1.5deg); opacity: 0.25; }
+      70% { transform: scale(1.03) rotate(0.4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes badgeFade {
+      0% { opacity: 0; transform: translate(-50%, 8px); }
+      15% { opacity: 1; transform: translate(-50%, 0); }
+      80% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -6px); }
     }
 
     .detail-copy h1 {
@@ -641,6 +784,11 @@
         grid-template-columns: 1fr;
       }
 
+      .suntago-reveal-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
       .password-input-row {
         flex-direction: column;
       }
@@ -820,7 +968,7 @@
         validity: "Ideal para dias frios ou chuvosos",
         finePrint: ""
       },
-            {
+      {
         id: "8",
         password: "ginasio",
         title: "Cartao Multisport",
@@ -839,6 +987,35 @@
         ],
         validity: "Para usar e abusar todo o ano",
         finePrint: "Uso pessoal e intransmissível. Aproveita ao máximo!"
+      },
+      {
+        id: "9",
+        password: "misterio",
+        title: "Plano Mistério",
+        category: "Experiências a Dois",
+        neighborhood: "Relaxamento",
+        offerLabel: "Uma experiência surpresa para nós ❤️",
+        lockedImageUrl: "mistery.webp",
+        lockedImageAlt: "Vale surpresa por desbloquear",
+        imageUrl: "spa.webp",
+        imageAlt: "Experiência de relaxamento e spa a dois",
+        revealedHighlight: {
+          badge: "Destino Revelado",
+          title: "Escapadinha no Suntago",
+          imageUrl: "spa1.webp",
+          imageAlt: "Piscinas e zona de SPA no Suntago",
+          description: "Uma tarde de piscina e SPA no Suntago — um dos maiores parques aquáticos da Europa, perfeita para relaxarmos juntos, deixarmos o frio para trás."
+        },
+        shortDescription: "Uma nova cidade, novas rotinas e muitas experiências por descobrir. Está na altura de reservarmos um dia só para nós e deixarmos o resto em suspenso!",
+        detail: "A nossa aventura na Polónia está apenas a começar e ainda temos muito para descobrir! Entre novas rotinas, passeios e dias preenchidos, também merecemos parar um bocadinho, desligar do mundo e dedicar algum tempo a nós. Este vale esconde uma experiência especial, preparada para desfrutarmos juntos. O destino? Por enquanto, fica em segredo!",
+        perks: [
+          "Uma experiência surpresa preparada especialmente para nós",
+          "Uma tarde para desligar da rotina e recarregar energias",
+          "Tempo de qualidade, sem preocupações nem horários",
+          "Uma nova memória para acrescentar à nossa aventura na Polónia"
+        ],
+        validity: "Quando precisarmos de uma pausa na rotina",
+        finePrint: "O destino é surpresa. Só precisas de confiar no teu namorado! ❤️"
       }
     ];
 
@@ -865,17 +1042,27 @@
       }
     }
 
+    function getVoucherImage(v, redeemed) {
+      if (v.lockedImageUrl && !redeemed) {
+        return { src: v.lockedImageUrl, alt: v.lockedImageAlt || v.imageAlt };
+      }
+      return { src: v.imageUrl, alt: v.imageAlt };
+    }
+
     function renderHome() {
       document.title = "Descobre os vales | VouchersLu";
       const count = String(vouchers.length).padStart(2, "0");
 
       const cardsHtml = vouchers.map(v => {
         const redeemed = isRedeemed(v.id);
+        const isMysteryLocked = Boolean(v.lockedImageUrl && !redeemed);
+        const img = getVoucherImage(v, redeemed);
+
         return `
-          <article class="voucher-card ${redeemed ? "is-redeemed" : ""}">
+          <article class="voucher-card ${redeemed ? "is-redeemed" : ""} ${isMysteryLocked ? "is-mystery-locked" : ""}">
             <a class="voucher-image-link" href="#/vouchers/${v.id}" aria-label="Ver vale: ${v.title}">
-              <img class="voucher-image" src="${v.imageUrl}" alt="${v.imageAlt}" />
-              <span class="offer-tag">${redeemed ? "✓ Voucher Resgatado" : v.offerLabel}</span>
+              <img class="voucher-image" src="${img.src}" alt="${img.alt}" />
+              <span class="offer-tag">${redeemed ? "✓ Voucher Resgatado" : (isMysteryLocked ? "✦ Surpresa por revelar" : v.offerLabel)}</span>
               <span class="image-arrow" aria-hidden="true">↗</span>
             </a>
             <div class="voucher-card-body">
@@ -886,7 +1073,7 @@
               <h3><a href="#/vouchers/${v.id}">${v.title}</a></h3>
               <p>${v.shortDescription}</p>
               <a class="card-cta" href="#/vouchers/${v.id}">
-                ${redeemed ? "Voucher já resgatado ❤️" : 'Explorar vale <span aria-hidden="true">→</span>'}
+                ${redeemed ? "Voucher já resgatado ❤️" : (isMysteryLocked ? 'Descobrir surpresa <span aria-hidden="true">→</span>' : 'Explorar vale <span aria-hidden="true">→</span>')}
               </a>
             </div>
           </article>
@@ -929,19 +1116,59 @@
       }
 
       const redeemed = isRedeemed(v.id);
+      const isMystery = Boolean(v.lockedImageUrl);
+      const hideSecretContent = isMystery && !redeemed;
+      const showSuntagoCard = isMystery && redeemed && v.revealedHighlight;
+      const img = getVoucherImage(v, redeemed);
       document.title = `${v.title} | VouchersLu`;
 
       const perksHtml = v.perks.map(p => `
         <li><span class="check-mark" aria-hidden="true">✓</span> ${p}</li>
       `).join("");
 
+      const suntagoHighlightHtml = showSuntagoCard ? `
+        <div class="suntago-reveal-card">
+          <div class="suntago-reveal-thumb">
+            <img src="${v.revealedHighlight.imageUrl}" alt="${v.revealedHighlight.imageAlt}" />
+          </div>
+          <div class="suntago-reveal-copy">
+            <span class="suntago-badge">✦ ${v.revealedHighlight.badge}</span>
+            <h3>${v.revealedHighlight.title}</h3>
+            <p>${v.revealedHighlight.description}</p>
+          </div>
+        </div>
+      ` : "";
+
+      const secretDetailsHtml = `
+        <div class="${justUnlocked ? "revealed-section" : ""}">
+          ${suntagoHighlightHtml}
+          <p class="detail-description">${v.detail}</p>
+          <div class="includes">
+            <h2>Um pouco mais sobre o vale</h2>
+            <ul>${perksHtml}</ul>
+          </div>
+          <div class="validity">
+            <span class="validity-icon" aria-hidden="true">◷</span>
+            <div><strong>Quando resgatar</strong><span>${v.validity}</span></div>
+          </div>
+        </div>
+      `;
+
+      const lockedMysteryHtml = `
+        <div class="mystery-locked-card">
+          <span class="mystery-icon" aria-hidden="true">✦</span>
+          <strong>Os detalhes deste plano estão escondidos</strong>
+          <p>Introduz o código secreto abaixo para revelares a surpresa e a imagem do vale.</p>
+        </div>
+      `;
+
       appContent.innerHTML = `
         <article class="voucher-detail">
           <a class="detail-back" href="#/">← All vouchers</a>
           <div class="detail-grid">
-            <div class="detail-artwork ${redeemed ? "is-redeemed" : ""}">
-              <img src="${v.imageUrl}" alt="${v.imageAlt}" />
-              <span class="offer-tag">${v.offerLabel}</span>
+            <div class="detail-artwork ${redeemed ? "is-redeemed" : ""} ${justUnlocked && isMystery ? "just-revealed" : ""}">
+              <img src="${img.src}" alt="${img.alt}" />
+              <span class="offer-tag">${hideSecretContent ? "✦ Conteúdo bloqueado" : v.offerLabel}</span>
             </div>
             <div class="detail-copy">
               <p class="eyebrow">
@@ -949,15 +1176,9 @@
                 ${v.neighborhood ? `<span class="meta-dot" aria-hidden="true"></span>${v.neighborhood}` : ""}
               </p>
               <h1>${v.title}</h1>
-              <p class="detail-description">${v.detail}</p>
-              <div class="includes">
-                <h2>Um pouco mais sobre o vale</h2>
-                <ul>${perksHtml}</ul>
-              </div>
-              <div class="validity">
-                <span class="validity-icon" aria-hidden="true">◷</span>
-                <div><strong>Quando resgatar</strong><span>${v.validity}</span></div>
-              </div>
+              <p class="detail-description">${v.shortDescription}</p>
+
+              ${hideSecretContent ? lockedMysteryHtml : secretDetailsHtml}
 
               ${redeemed ? `
                 <button class="claim-button claimed" type="button" disabled>
@@ -965,7 +1186,7 @@
                 </button>
               ` : `
                 <button class="claim-button" id="claim-trigger" type="button" onclick="openPasswordBox()">
-                  Resgatar Voucher <span aria-hidden="true">→</span>
+                  ${isMystery ? "Revelar e Resgatar Surpresa" : "Resgatar Voucher"} <span aria-hidden="true">→</span>
                 </button>
                 <div class="password-box" id="password-box">
                   <label for="voucher-code-input">Introduz o código do teu vale para o resgatares</label>
@@ -977,10 +1198,10 @@
               `}
 
               <div id="feedback-box" class="feedback-message ${justUnlocked ? "is-success" : ""}">
-                ${justUnlocked ? "Parabéns! Voucher desbloqueado com sucesso! Resgata a tua surpresa quando quiseres. ❤️" : ""}
+                ${justUnlocked ? (isMystery ? "Surpresa revelada com sucesso! Prepara-te para uma tarde de piscina e SPA no Suntago a dois. ❤️" : "Parabéns! Voucher desbloqueado com sucesso! Resgata a tua surpresa quando quiseres. ❤️") : ""}
               </div>
 
-              ${v.finePrint ? `<p class="fine-print">${v.finePrint}</p>` : ""}
+              ${!hideSecretContent && v.finePrint ? `<p class="fine-print">${v.finePrint}</p>` : ""}
             </div>
           </div>
         </article>
@@ -1037,3 +1258,4 @@
   </script>
 </body>
 </html>
+```[cite: 11]
