@@ -481,8 +481,8 @@
       color: var(--text-muted);
     }
 
-    /* Suntago Reveal Box */
-    .suntago-reveal-card {
+    /* Revealed Highlight Box */
+    .revealed-highlight-card {
       background: linear-gradient(135deg, #fdf6f8 0%, #f7e8ec 100%);
       border: 1px solid #e6c6cf;
       border-radius: 20px;
@@ -495,7 +495,7 @@
       animation: revealPop 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .suntago-reveal-thumb {
+    .revealed-highlight-thumb {
       flex: 0 0 104px;
       height: 104px;
       border-radius: 14px;
@@ -505,14 +505,14 @@
       box-shadow: 0 6px 16px rgba(35, 31, 32, 0.08);
     }
 
-    .suntago-reveal-thumb img {
+    .revealed-highlight-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .suntago-reveal-copy .suntago-badge {
+    .revealed-highlight-copy .highlight-badge {
       display: inline-block;
       font-size: 0.68rem;
       font-weight: 700;
@@ -522,7 +522,7 @@
       margin-bottom: 4px;
     }
 
-    .suntago-reveal-copy h3 {
+    .revealed-highlight-copy h3 {
       font-family: var(--font-serif);
       font-size: 1.2rem;
       font-weight: 600;
@@ -530,7 +530,7 @@
       color: var(--text-main);
     }
 
-    .suntago-reveal-copy p {
+    .revealed-highlight-copy p {
       font-size: 0.88rem;
       color: var(--text-muted);
       line-height: 1.55;
@@ -784,7 +784,7 @@
         grid-template-columns: 1fr;
       }
 
-      .suntago-reveal-card {
+      .revealed-highlight-card {
         flex-direction: column;
         text-align: center;
       }
@@ -890,6 +890,36 @@
         finePrint: ""
       },
       {
+        id: "10",
+        password: "agora",
+        title: "Voucher Mistério",
+        category: "Experiências a Dois",
+        neighborhood: "Cozinha",
+        offerLabel: "Uma surpresa para a nossa cozinha ❤️",
+        lockedImageUrl: "mistery.webp",
+        lockedImageAlt: "Voucher mistério por desbloquear",
+        imageUrl: "sitereceitas.webp",
+        imageAlt: "A nossa página de receitas e lista de compras automática",
+        revealedHighlight: {
+          badge: "Vale Revelado",
+          title: "A nossa página de receitas e compras",
+          imageUrl: "sitereceitas.png",
+          imageAlt: "Pré-visualização da página de receitas e compras",
+          description: "Esta página serve para nos ajudar na nossa paixão pela cozinha. Mas como tudo o que comemos tem de ser comprado, vem também com uma funcionalidade para criar uma lista de compras automática. Espero que gostes e que seja algo que nos ajude nesta nova etapa da nossa vida, enquanto casal que vive junto."
+        },
+        shortDescription: "Porque bem sei que a minha namorada adora surpresas, fica aqui mais um voucher mistério para ser revelado quando ela bem entender!",
+        lockedTeaser: "Este vale esconde uma prenda especial, para nos ajudar em algo de que já falámos e que ambos gostamos muito. Achas que sabes o que é? Desbloqueia o voucher para revelar a surpresa!",
+        detail: "",
+        perks: [
+          "A nossa página de receitas",
+          "Criação de uma lista automática de compras",
+          "Fácil de atualizar (podes pedir sempre ao teu namorado)",
+          "Opção de adicionar ingredientes extra à lista"
+        ],
+        validity: "Sempre disponível para a nossa casa",
+        finePrint: "Feito a pensar nas nossas refeições e na nossa nova vida juntos! ❤️"
+      },
+      {
         id: "4",
         password: "dumplings",
         title: "Bao Steamer",
@@ -949,26 +979,6 @@
         finePrint: ""
       },
       {
-        id: "7",
-        password: "criatividade",
-        title: "Puzzle",
-        category: "Puzzles",
-        neighborhood: "Experiências Juntos",
-        offerLabel: "Um puzzle à tua escolha",
-        imageUrl: "puzzle.jpg",
-        imageAlt: "Dois puzzles coloridos, nas caixas e já montados",
-        shortDescription: "Está frio lá fora e não sabes o que fazer? Está na altura de pôr essas capacidades à prova com uma tarde descontraída a montar um puzzle!",
-        detail: "O programa perfeito para os dias frios em Varsóvia: chá quente, boa companhia e um puzzle desafiante para montarmos peça a peça.",
-        perks: [
-          "Um puzzle à tua escolha",
-          "Bebidas quentes e lanchinho incluídos",
-          "Horas de diversão tranquila",
-          "Uma nova peça de decoração para o nosso lar"
-        ],
-        validity: "Ideal para dias frios ou chuvosos",
-        finePrint: ""
-      },
-      {
         id: "8",
         password: "ginasio",
         title: "Cartao Multisport",
@@ -990,7 +1000,7 @@
       },
       {
         id: "9",
-        password: "misterio",
+        password: "lazer",
         title: "Plano Mistério",
         category: "Experiências a Dois",
         neighborhood: "Relaxamento",
@@ -1017,6 +1027,26 @@
         ],
         validity: "Quando precisarmos de uma pausa na rotina",
         finePrint: "O destino é surpresa. Só precisas de confiar no teu namorado! ❤️"
+      },
+      {
+        id: "7",
+        password: "criatividade",
+        title: "Puzzle",
+        category: "Puzzles",
+        neighborhood: "Experiências Juntos",
+        offerLabel: "Um puzzle à tua escolha",
+        imageUrl: "puzzle.jpg",
+        imageAlt: "Dois puzzles coloridos, nas caixas e já montados",
+        shortDescription: "Está frio lá fora e não sabes o que fazer? Está na altura de pôr essas capacidades à prova com uma tarde descontraída a montar um puzzle!",
+        detail: "O programa perfeito para os dias frios em Varsóvia: chá quente, boa companhia e um puzzle desafiante para montarmos peça a peça.",
+        perks: [
+          "Um puzzle à tua escolha",
+          "Bebidas quentes e lanchinho incluídos",
+          "Horas de diversão tranquila",
+          "Uma nova peça de decoração para o nosso lar"
+        ],
+        validity: "Ideal para dias frios ou chuvosos",
+        finePrint: ""
       }
     ];
 
@@ -1096,7 +1126,7 @@
 
           <div class="list-heading">
             <div>
-              <p class="eyebrow">OS TEUS VOUCHERS</p>
+              <p class="eyebrow">O NOSSO LIVRINHO</p>
               <h2>Vales disponíveis <span class="voucher-count">${count}</span></h2>
             </div>
             <p class="list-note">Pequenos grandes momentos para nós.</p>
@@ -1119,7 +1149,7 @@
       const redeemed = isRedeemed(v.id);
       const isMystery = Boolean(v.lockedImageUrl);
       const hideSecretContent = isMystery && !redeemed;
-      const showSuntagoCard = isMystery && redeemed && v.revealedHighlight;
+      const showHighlightCard = isMystery && redeemed && v.revealedHighlight;
       const img = getVoucherImage(v, redeemed);
       document.title = `${v.title} | VouchersLu`;
 
@@ -1127,13 +1157,13 @@
         <li><span class="check-mark" aria-hidden="true">✓</span> ${p}</li>
       `).join("");
 
-      const suntagoHighlightHtml = showSuntagoCard ? `
-        <div class="suntago-reveal-card">
-          <div class="suntago-reveal-thumb">
+      const highlightHtml = showHighlightCard ? `
+        <div class="revealed-highlight-card">
+          <div class="revealed-highlight-thumb">
             <img src="${v.revealedHighlight.imageUrl}" alt="${v.revealedHighlight.imageAlt}" />
           </div>
-          <div class="suntago-reveal-copy">
-            <span class="suntago-badge">✦ ${v.revealedHighlight.badge}</span>
+          <div class="revealed-highlight-copy">
+            <span class="highlight-badge">✦ ${v.revealedHighlight.badge}</span>
             <h3>${v.revealedHighlight.title}</h3>
             <p>${v.revealedHighlight.description}</p>
           </div>
@@ -1142,7 +1172,7 @@
 
       const secretDetailsHtml = `
         <div class="${justUnlocked ? "revealed-section" : ""}">
-          ${suntagoHighlightHtml}
+          ${highlightHtml}
           ${v.detail ? `<p class="detail-description">${v.detail}</p>` : ""}
           <div class="includes">
             <h2>Um pouco mais sobre o vale</h2>
@@ -1163,6 +1193,12 @@
           <p>Introduz o código secreto abaixo para revelares a surpresa e a imagem do vale.</p>
         </div>
       `;
+
+      const successText = isMystery
+        ? (v.id === "10"
+            ? "Surpresa revelada com sucesso! A nossa página de receitas e lista de compras já está desbloqueada. ❤️"
+            : "Surpresa revelada com sucesso! Prepara-te para uma tarde de piscina e SPA no Suntago a dois. ❤️")
+        : "Parabéns! Voucher desbloqueado com sucesso! Resgata a tua surpresa quando quiseres. ❤️";
 
       appContent.innerHTML = `
         <article class="voucher-detail">
@@ -1200,7 +1236,7 @@
               `}
 
               <div id="feedback-box" class="feedback-message ${justUnlocked ? "is-success" : ""}">
-                ${justUnlocked ? (isMystery ? "Surpresa revelada com sucesso! Prepara-te para uma tarde de piscina e SPA no Suntago a dois. ❤️" : "Parabéns! Voucher desbloqueado com sucesso! Resgata a tua surpresa quando quiseres. ❤️") : ""}
+                ${justUnlocked ? successText : ""}
               </div>
 
               ${!hideSecretContent && v.finePrint ? `<p class="fine-print">${v.finePrint}</p>` : ""}
