@@ -536,6 +536,27 @@
       line-height: 1.55;
     }
 
+    .access-link-button {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      padding: 15px 22px;
+      margin-bottom: 14px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .access-link-button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
     .revealed-section {
       animation: fadeIn 0.55s ease;
     }
@@ -898,12 +919,14 @@
         offerLabel: "Uma surpresa para a nossa cozinha ❤️",
         lockedImageUrl: "mistery.webp",
         lockedImageAlt: "Voucher mistério por desbloquear",
-        imageUrl: "sitereceitas.png",
+        imageUrl: "sitereceitas.webp",
         imageAlt: "A nossa página de receitas e lista de compras automática",
+        revealedUrl: "https://abonecas.github.io/Receitas-Compras/",
+        revealedLinkLabel: "Abrir página de receitas e compras",
         revealedHighlight: {
           badge: "Vale Revelado",
           title: "A nossa página de receitas e compras",
-          imageUrl: "sitereceitas.png",
+          imageUrl: "sitereceitas.webp",
           imageAlt: "Pré-visualização da página de receitas e compras",
           description: "Esta página serve para nos ajudar na nossa paixão pela cozinha. Mas como tudo o que comemos tem de ser comprado, vem também com uma funcionalidade para criar uma lista de compras automática. Espero que gostes e que seja algo que nos ajude nesta nova etapa da nossa vida, enquanto casal que vive junto."
         },
@@ -949,7 +972,7 @@
         imageUrl: "flores.webp",
         imageAlt: "Bouquet de flores cor-de-rosa",
         shortDescription: "Farta de mandar dicas ao teu namorado de que gostavas de receber mais flores? Então, este vale veio resolver esse problema!",
-        detail: "Um bouquet escolhido especialmente para alegrar a nossa casa e o teu dia, sem precisares de mandar indiretas.",
+        detail: "Um bouquet escolhido especialmente para alegrar a nossa casa e o teu dia, sem precisares de dar indiretas.",
         perks: [
           "Um bouquet de flores frescas",
           "As tuas flores e cores preferidas",
@@ -1150,6 +1173,7 @@
       const isMystery = Boolean(v.lockedImageUrl);
       const hideSecretContent = isMystery && !redeemed;
       const showHighlightCard = isMystery && redeemed && v.revealedHighlight;
+      const showRevealedLink = redeemed && v.revealedUrl;
       const img = getVoucherImage(v, redeemed);
       document.title = `${v.title} | VouchersLu`;
 
@@ -1170,9 +1194,17 @@
         </div>
       ` : "";
 
+      const revealedLinkHtml = showRevealedLink ? `
+        <a class="access-link-button" href="${v.revealedUrl}" target="_blank" rel="noopener noreferrer">
+          <span>${v.revealedLinkLabel || "Abrir página"}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      ` : "";
+
       const secretDetailsHtml = `
         <div class="${justUnlocked ? "revealed-section" : ""}">
           ${highlightHtml}
+          ${revealedLinkHtml}
           ${v.detail ? `<p class="detail-description">${v.detail}</p>` : ""}
           <div class="includes">
             <h2>Um pouco mais sobre o vale</h2>
